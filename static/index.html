@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse AI — Intelligent Learning Recommendation System</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">EduPulse AI</div>
+          <div class="brand-sub">Learning Recommender</div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-group-label">Personalized Learning</div>
+        <button class="nav-btn active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </button>
+        <button class="nav-btn" data-view="recommendations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+          AI Recommendations
+          <span class="nav-badge">Live</span>
+        </button>
+        <button class="nav-btn" data-view="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Diagnostic Quiz
+        </button>
+        <button class="nav-btn" data-view="roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          Learning Roadmap
+        </button>
+        <button class="nav-btn" data-view="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Course Catalog
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-group-label">AI Engine &amp; Viva Lab</div>
+        <button class="nav-btn" data-view="advisor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          AI Study Advisor
+        </button>
+        <button class="nav-btn" data-view="evaluation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Model Evaluation
+        </button>
+        <button class="nav-btn" data-view="report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Project Report
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="user-pill" id="userSwitcherBtn" title="Switch learner profile or register">
+          <div class="avatar" id="sidebarAvatar">AS</div>
+          <div class="user-pill-info">
+            <div class="user-pill-name" id="sidebarUserName">Loading...</div>
+            <div class="user-pill-role" id="sidebarUserRole">Switch profile</div>
+          </div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="topbarTitle">Overview</h1>
+            <p class="page-subtitle" id="topbarSubtitle">Intelligent Learning Recommendation System Using Artificial Intelligence</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="theme-switcher no-print" role="group" aria-label="Color theme switcher" title="Switch Color Theme">
+            <button class="theme-dot active" data-set-theme="aurora" title="Aurora (Colorful)"></button>
+            <button class="theme-dot" data-set-theme="sunset" title="Sunset Coral"></button>
+            <button class="theme-dot" data-set-theme="ocean" title="Ocean Mint"></button>
+            <button class="theme-dot" data-set-theme="clean" title="Classic Clean"></button>
+          </div>
+          <a class="btn btn-sm no-print" href="/docs" target="_blank" rel="noopener">API Docs</a>
+          <button class="btn btn-sm no-print" id="editProfileBtn">Preferences</button>
+          <button class="btn btn-primary btn-sm no-print" id="quickQuizBtn">Take Quiz</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <div class="card" style="text-align:center;padding:48px;color:#64748b;">
+          Loading EduPulse AI Engine...
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/charts.js?v=2"></script>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
